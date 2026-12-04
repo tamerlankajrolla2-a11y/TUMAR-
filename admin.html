@@ -125,6 +125,25 @@ label.f{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--mut)}
 [hidden]{display:none!important}
 @media (max-width:640px){.fr{grid-template-columns:1fr}.dc{min-height:54px;padding:3px}.dc i{font-size:10px;padding:0 3px}.top h1{font-size:19px}
   .mi{grid-template-columns:1fr 96px}.mi .nm{grid-column:1/-1}.mi .un{grid-column:auto}}
+
+.tday{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.tday .inp{width:auto;flex:0 0 auto}
+.tday b{font:700 18px Georgia,serif}
+.tsum{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tsum span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13.5px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.tc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px;align-content:start;border-top:5px solid #cfe3d6}
+.tc.has{border-top-color:#e6b33a}.tc.conf{border-top-color:var(--ok)}
+.tc.hall{grid-column:1/-1;border-top-color:var(--lz);background:#fbf7ef}
+.tc h4{margin:0;font:700 17px Georgia,serif;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tc h4 small{font:600 12px system-ui;color:var(--mut)}
+.tc .free{color:var(--ok);font-size:13.5px;font-weight:600}
+.tb2{border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;gap:5px;font-size:13.5px}
+.tb2.new{background:var(--newb);border-color:#f0d58f}.tb2.confirmed{background:var(--okb);border-color:#a8d5b8}
+.tb2 .r{display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap}
+.tb2 .t{font-weight:800;font-size:15px}
+.tb2 .acts{gap:5px}.tb2 .btn.sm{min-height:30px;padding:3px 9px;font-size:12.5px}
+.tno{display:inline-block;background:var(--tb);color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;margin-right:6px;vertical-align:1px}
 </style>
 </head>
 <body>
@@ -152,6 +171,7 @@ label.f{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--mut)}
   </div>
   <div class="tabs" id="tabs">
     <button data-tab="list" class="on">Заявки <b id="cntNew">0</b></button>
+    <button data-tab="tables">Столики</button>
     <button data-tab="cal">Календарь</button>
     <button data-tab="menu">Меню и цены</button>
     <button data-tab="block">Закрыть дату</button>
@@ -169,6 +189,12 @@ label.f{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--mut)}
       <label class="chk"><input type="checkbox" id="fFuture" checked> только будущие</label>
     </div>
     <div class="list" id="list"></div>
+  </section>
+
+  <section data-view="tables" hidden>
+    <div class="tday"><button class="btn sm" id="tdPrev">←</button><input class="inp" type="date" id="tdDate"><button class="btn sm" id="tdNext">→</button><button class="btn sm" id="tdToday">Сегодня</button><b id="tdTitle"></b></div>
+    <div class="tsum" id="tdSum"></div>
+    <div class="tgrid" id="tdGrid"></div>
   </section>
 
   <section data-view="cal" hidden>
@@ -207,6 +233,7 @@ label.f{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--mut)}
       <h2>Бронь вручную</h2>
       <p class="h">Для заказов, принятых по телефону. Подтверждённый банкет закрывает дату на сайте; столик — нет.</p>
       <div class="fr"><label class="f">Тип<select class="inp" id="aKind"><option value="banquet">Банкет / той (весь день)</option><option value="table">Столик</option></select></label><label class="f">Праздник<select class="inp" id="aType"></select></label></div>
+      <label class="f" id="aTblF" hidden>Столик (1 этаж)<select class="inp" id="aTbl"></select></label>
       <div class="fr"><label class="f">Дата<input class="inp" id="aDate" type="date"></label><label class="f">Начало<input class="inp" id="aTime" type="time" value="18:00"></label></div>
       <div class="fr"><label class="f">Гостей<input class="inp" id="aGuests" type="number" min="1" max="500" value="40"></label><label class="f">Телефон<input class="inp" id="aPhone" type="tel" placeholder="+7 7__ ___ __ __"></label></div>
       <label class="f">Имя<input class="inp" id="aName"></label>
@@ -293,13 +320,14 @@ async function load() {
   const [b, bl] = await Promise.all([api('/bookings'), api('/blocked')]);
   ALL = b || []; BLOCKED = bl || [];
   $('#cntNew').textContent = ALL.filter(x => x.status === 'new').length;
-  renderList(); renderCal(); renderBlocked();
+  renderList(); renderCal(); renderBlocked(); renderTables();
 }
 let inited = false;
 function init() {
   if (!inited) {
     inited = true;
     $('#aType').innerHTML = TYPES.map(t => `<option>${t}</option>`).join('');
+    $('#aTbl').innerHTML = '<option value="">— без номера —</option>' + TBL.map(t => `<option value="${t.n}">Стол ${t.n} (${t.s} ${t.s === 4 ? "места" : "мест"})</option>`).join('');
     $('#aDate').min = $('#bDate').min = TODAY;
   }
   load().catch(e => toast(e.message));
@@ -312,7 +340,7 @@ function card(b) {
   const digits = (b.phone || '').replace(/\D/g, '');
   const wa = `https://wa.me/${digits}?text=${encodeURIComponent(`Здравствуйте, ${b.name}! Это ресторан «Тумар». По вашей заявке №${b.id} на ${fd(b.event_date).split(',')[0]} (${b.guests} гостей): `)}`;
   return `<article class="card ${b.status}" data-id="${b.id}">
-    <div class="ch"><div><span class="id"><span class="kind ${b.kind}">${KIND[b.kind] || 'Банкет'}</span>№${b.id} · ${b.source === 'admin' ? 'внесена вручную' : 'с сайта'}</span><h3>${fd(b.event_date)}${b.event_time ? ' · ' + esc(b.event_time) : ''}</h3></div><span class="st ${b.status}">${ST[b.status]}</span></div>
+    <div class="ch"><div><span class="id"><span class="kind ${b.kind}">${KIND[b.kind] || 'Банкет'}</span>${b.table_no ? `<span class="tno">стол ${b.table_no}</span>` : ''}${b.floor === 2 ? '<span class="tno" style="background:var(--lz)">зал 2 этаж</span>' : ''}№${b.id} · ${b.source === 'admin' ? 'внесена вручную' : 'с сайта'}</span><h3>${fd(b.event_date)}${b.event_time ? ' · ' + esc(b.event_time) : ''}</h3></div><span class="st ${b.status}">${ST[b.status]}</span></div>
     <div class="grid"><div><span>Гостей:</span> <b>${b.guests}</b></div>${b.kind !== 'table' ? `<div><span>Праздник:</span> ${esc(b.event_type || '—')}</div>` : ''}${b.preorder_total ? `<div><span>Заказ:</span> <b>${money(b.preorder_total)}</b></div>` : ''}</div>
     ${b.comment ? `<div class="cm">${esc(b.comment)}</div>` : ''}
     ${b.preorder ? `<details class="pre"><summary>Блюда, выбранные на сайте</summary><div>${esc(b.preorder)}</div></details>` : ''}
@@ -365,6 +393,58 @@ document.addEventListener('change', async e => {
   try { await api('/bookings/' + id, { method: 'PATCH', body: JSON.stringify({ admin_note: n.value.trim().slice(0, 500) || null }) }); toast('Заметка сохранена'); const b = ALL.find(x => x.id == id); if (b) b.admin_note = n.value; } catch (er) { toast(netMsg(er)); }
 });
 
+/* ---------- столики (CRM по дням) ---------- */
+const TBL = [1,2,3,4,5,6,7,8,9,10,11,12,13,14].map(n => ({ n, s: n > 10 ? 6 : 4 }));
+let tdDate = '';
+function tbItem(b) {
+  const digits = (b.phone || '').replace(/\D/g, '');
+  const wa = `https://wa.me/${digits}?text=${encodeURIComponent(`Здравствуйте, ${b.name}! Это ресторан «Тумар». Ваша бронь${b.table_no ? ' столика №' + b.table_no : ''} на ${fd(b.event_date).split(',')[0]}${b.event_time ? ' в ' + b.event_time : ''} `)}`;
+  return `<div class="tb2 ${b.status} card-lite" data-bid="${b.id}">
+    <div class="r"><span class="t">${esc(b.event_time || '—')}</span><span class="st ${b.status}">${ST[b.status]}</span></div>
+    <div><b>${esc(b.name)}</b> · ${b.guests} гост.${b.kind === 'banquet' && b.event_type ? ' · ' + esc(b.event_type) : ''}</div>
+    ${b.comment ? `<div style="color:var(--mut)">${esc(b.comment)}</div>` : ''}
+    ${b.preorder_total ? `<div>Сумма: <b>${money(b.preorder_total)}</b></div>` : ''}
+    <div class="acts"><a class="btn sm" href="tel:${esc(b.phone)}">📞</a><a class="btn sm wa" href="${wa}" target="_blank" rel="noopener">WA</a>
+    ${b.status !== 'confirmed' ? '<button class="btn sm ok" data-tst="confirmed">✓</button>' : ''}${b.status !== 'cancelled' ? '<button class="btn sm no" data-tst="cancelled">✕</button>' : ''}
+    ${b.kind === 'table' ? '<button class="btn sm" data-move>Пересадить</button>' : ''}</div></div>`;
+}
+function renderTables() {
+  if (!TODAY) return;
+  if (!tdDate) tdDate = TODAY;
+  $('#tdDate').value = tdDate; $('#tdTitle').textContent = fd(tdDate);
+  const day = ALL.filter(b => b.event_date === tdDate && b.status !== 'cancelled');
+  const tables = day.filter(b => b.kind === 'table'), hall = day.filter(b => b.kind === 'banquet');
+  const noTbl = tables.filter(b => !b.table_no);
+  const guests = tables.reduce((a, b) => a + (b.guests || 0), 0);
+  $('#tdSum').innerHTML = `<span>Броней столиков: <b>${tables.length}</b></span><span>Гостей в кафе: <b>${guests}</b></span><span>Занято столиков: <b>${new Set(tables.filter(b => b.table_no).map(b => b.table_no)).size} / 14</b></span><span>Зал 2 этаж: <b>${hall.some(b => b.status === 'confirmed') || BLOCKED.some(x => x.date === tdDate) ? 'занят' : hall.length ? 'есть заявка' : 'свободен'}</b></span>`;
+  const sort = a => a.slice().sort((x, y) => (x.event_time || '').localeCompare(y.event_time || ''));
+  let h = `<div class="tc hall"><h4>Банкетный зал · 2 этаж <small>20–30 гостей</small></h4>${hall.length ? `<div class="tgrid">${sort(hall).map(tbItem).join('')}</div>` : '<span class="free">Свободен</span>'}</div>`;
+  h += TBL.map(t => { const bs = sort(tables.filter(b => b.table_no === t.n)); const conf = bs.some(b => b.status === 'confirmed');
+    return `<div class="tc${bs.length ? ' has' : ''}${conf ? ' conf' : ''}"><h4>Стол ${t.n} <small>${t.s} ${t.s === 4 ? "места" : "мест"}</small></h4>${bs.length ? bs.map(tbItem).join('') : '<span class="free">Свободен весь день</span>'}<button class="btn sm" data-tadd="${t.n}">+ Бронь</button></div>`; }).join('');
+  if (noTbl.length) h += `<div class="tc hall" style="border-top-color:#e6b33a"><h4>Столик без номера <small>старые заявки</small></h4><div class="tgrid">${sort(noTbl).map(tbItem).join('')}</div></div>`;
+  $('#tdGrid').innerHTML = h;
+}
+$('#tdDate').onchange = e => { tdDate = e.target.value || TODAY; renderTables(); };
+$('#tdPrev').onclick = () => { tdDate = addDays(tdDate, -1); renderTables(); };
+$('#tdNext').onclick = () => { tdDate = addDays(tdDate, 1); renderTables(); };
+$('#tdToday').onclick = () => { tdDate = TODAY; renderTables(); };
+$('#tdGrid').addEventListener('click', async e => {
+  const it = e.target.closest('[data-bid]'), id = it && +it.dataset.bid;
+  const st = e.target.closest('[data-tst]');
+  if (it && st) return setStatus(id, st.dataset.tst);
+  if (it && e.target.closest('[data-move]')) {
+    const n = prompt('На какой столик пересадить? (1–14)'); if (!n) return;
+    try { await api('/bookings/' + id, { method: 'PATCH', body: JSON.stringify({ table_no: +n }) }); toast('Пересадили за столик ' + n); load(); } catch (er) { toast(netMsg(er)); }
+    return;
+  }
+  const add = e.target.closest('[data-tadd]');
+  if (add) {
+    $('#aKind').value = 'table'; $('#aKind').onchange(); $('#aTbl').value = add.dataset.tadd; $('#aDate').value = tdDate;
+    $$('#tabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === 'add')); $$('[data-view]').forEach(v => v.hidden = v.dataset.view !== 'add');
+    $('#aName').focus();
+  }
+});
+
 /* ---------- календарь ---------- */
 function renderCal() {
   if (!TODAY) return;
@@ -400,7 +480,7 @@ $('#bSave').onclick = async () => {
 const blockDate = (date, reason) => api('/blocked', { method: 'POST', body: JSON.stringify({ date, reason: String(reason || '').trim().slice(0, 200) || null }) });
 
 /* ---------- бронь вручную ---------- */
-$('#aKind').onchange = () => { const t = $('#aKind').value === 'table'; $('#aType').disabled = t; $('#aTime').value = t ? '13:00' : '18:00'; $('#aGuests').value = t ? 4 : 40; };
+$('#aKind').onchange = () => { const t = $('#aKind').value === 'table'; $('#aTblF').hidden = !t; $('#aType').disabled = t; $('#aTime').value = t ? '13:00' : '18:00'; $('#aGuests').value = t ? 4 : 40; };
 async function saveManual() {
   const kind = $('#aKind').value, date = $('#aDate').value, time = $('#aTime').value, guests = parseInt($('#aGuests').value, 10), name = $('#aName').value.trim(), status = $('#aStatus').value;
   let digits = $('#aPhone').value.replace(/\D/g, '');
@@ -410,7 +490,8 @@ async function saveManual() {
   if (digits.length < 10 || digits.length > 15) return toast('Проверьте номер телефона');
   if (digits.length === 10) digits = '7' + digits; if (digits.length === 11 && digits[0] === '8') digits = '7' + digits.slice(1);
   if (status === 'confirmed' && kind === 'banquet' && dayTaken(date) && !confirm('На эту дату уже есть подтверждённый банкет или дата закрыта.\nВсё равно сохранить?')) return;
-  const body = { kind, event_date: date, event_time: time || null, guests, event_type: kind === 'table' ? 'Столик' : $('#aType').value, name, phone: '+' + digits, comment: $('#aCom').value.trim() || null, source: 'admin', status, updated_at: new Date().toISOString() };
+  const tno = kind === 'table' && $('#aTbl').value ? +$('#aTbl').value : null;
+  const body = { kind, table_no: tno, event_date: date, event_time: time || null, guests, event_type: kind === 'table' ? (tno ? `Столик №${tno} · 1 этаж` : 'Столик') : $('#aType').value, name, phone: '+' + digits, comment: $('#aCom').value.trim() || null, source: 'admin', status, updated_at: new Date().toISOString() };
   try { const r = await api('/bookings', { method: 'POST', body: JSON.stringify(body) }); toast('Бронь №' + (r && r.id ? r.id : '') + ' сохранена'); ['#aName', '#aPhone', '#aCom'].forEach(s => $(s).value = ''); load(); }
   catch (e) { toast(netMsg(e)); }
 }

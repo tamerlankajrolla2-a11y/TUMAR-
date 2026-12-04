@@ -425,6 +425,161 @@ textarea.inp{min-height:84px;resize:vertical}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important}}
 
+/* ===== бронь столиков: чёрный премиальный блок ===== */
+.rs{position:relative;background:#09090b;color:#f3ead8;overflow:hidden;isolation:isolate;padding:clamp(64px,9vw,110px) 0}
+.rs::before{content:"";position:absolute;inset:-40%;z-index:-1;background:radial-gradient(40% 30% at 20% 20%,rgba(255,209,92,.10),transparent 70%),radial-gradient(35% 30% at 85% 70%,rgba(196,19,47,.10),transparent 70%);animation:rsGlow 18s ease-in-out infinite alternate}
+.rs::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 1px 1px,rgba(255,209,92,.09) 1px,transparent 1.4px) 0 0/26px 26px;mask:linear-gradient(180deg,transparent,#000 20%,#000 80%,transparent)}
+@keyframes rsGlow{to{transform:translate(6%,4%) rotate(8deg)}}
+.rs .sec__kz{color:#ffd15c}
+.rs__t{font:700 clamp(32px,5vw,56px)/1.05 var(--hf);margin:6px 0 12px;background:linear-gradient(100deg,#b8862f 0%,#ffe6a3 30%,#ffd15c 45%,#b8862f 60%,#ffe6a3 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rsShine 6s linear infinite}
+@keyframes rsShine{to{background-position:-250% 0}}
+.rs__lead{color:rgba(243,234,216,.72);max-width:640px;margin:0}
+.rs__head{text-align:center;display:grid;justify-items:center;margin-bottom:30px}
+.rs__orn{width:120px;height:14px;margin:14px auto 0;background:linear-gradient(90deg,transparent,#ffd15c,transparent);mask:radial-gradient(circle at 50% 50%,#000 3px,transparent 3.5px) center/14px 14px repeat-x,linear-gradient(#000,#000) center/100% 1px no-repeat}
+.fl{display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,209,92,.22);margin:0 auto 26px;width:max-content;max-width:100%;position:relative}
+.fl button{position:relative;z-index:1;border:0;background:none;color:rgba(243,234,216,.75);padding:11px 20px;border-radius:999px;font-weight:600;white-space:nowrap;transition:color .3s}
+.fl button small{display:block;font-size:11.5px;font-weight:500;opacity:.7}
+.fl button[aria-pressed=true]{color:#1a1206}
+.fl__pill{position:absolute;top:6px;bottom:6px;border-radius:999px;background:linear-gradient(180deg,#ffe08a,#e0a634);box-shadow:0 8px 24px -8px rgba(255,190,60,.6);transition:left .45s cubic-bezier(.2,.9,.2,1),width .45s cubic-bezier(.2,.9,.2,1)}
+@media (max-width:560px){.fl{width:100%}.fl button{flex:1;padding:10px 8px;font-size:14px}}
+.rsv{display:none;animation:rsIn .6s cubic-bezier(.2,.9,.2,1)}
+.rsv.on{display:grid}
+@keyframes rsIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.rsv1{grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:22px;align-items:start}
+@media (max-width:960px){.rsv1{grid-template-columns:minmax(0,1fr)}}
+.rsv>*{min-width:0}
+.gl{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid rgba(255,209,92,.18);border-radius:22px;padding:18px;box-shadow:0 30px 60px -40px #000,inset 0 1px 0 rgba(255,255,255,.06);position:relative}
+.gl h3{font-size:20px;color:#ffe6a3;margin-bottom:10px}
+.rlab{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(243,234,216,.55);margin:2px 0 8px;font-weight:600}
+.dstrip,.tstrip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 10px;scroll-snap-type:x mandatory}
+.dstrip::-webkit-scrollbar,.tstrip::-webkit-scrollbar{display:none}
+.dch{flex:none;scroll-snap-align:start;min-width:62px;border:1px solid rgba(255,209,92,.2);background:rgba(255,255,255,.03);color:#f3ead8;border-radius:14px;padding:8px 6px;text-align:center;transition:transform .25s,background .25s,border-color .25s,color .25s}
+.dch small{display:block;font-size:11.5px;opacity:.65;text-transform:uppercase;letter-spacing:.05em}
+.dch b{display:block;font:700 20px/1.1 var(--hf)}
+.dch:hover{transform:translateY(-2px);border-color:rgba(255,209,92,.55)}
+.dch[aria-pressed=true]{background:linear-gradient(180deg,#ffe08a,#e0a634);color:#1a1206;border-color:transparent;box-shadow:0 10px 24px -12px rgba(255,190,60,.8)}
+.tch{flex:none;scroll-snap-align:start;border:1px solid rgba(255,209,92,.2);background:rgba(255,255,255,.03);color:#f3ead8;border-radius:999px;padding:8px 14px;font-weight:600;transition:all .25s}
+.tch:hover{border-color:rgba(255,209,92,.6)}
+.tch[aria-pressed=true]{background:#ffd15c;color:#1a1206;border-color:#ffd15c}
+.tch:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.gst{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stp{display:inline-flex;align-items:center;border:1px solid rgba(255,209,92,.3);border-radius:999px;overflow:hidden}
+.stp button{width:42px;height:40px;border:0;background:rgba(255,255,255,.04);color:#ffd15c;font-size:20px;font-weight:700}
+.stp button:hover{background:rgba(255,209,92,.12)}
+.stp output{min-width:46px;text-align:center;font:700 20px var(--hf)}
+.rnote{font-size:13px;color:rgba(243,234,216,.55)}
+/* план зала */
+.fp{position:relative;aspect-ratio:100/66;border-radius:18px;margin-top:14px;background:
+ linear-gradient(rgba(255,209,92,.05) 1px,transparent 1px) 0 0/5% 7.6%,linear-gradient(90deg,rgba(255,209,92,.05) 1px,transparent 1px) 0 0/5% 7.6%,
+ radial-gradient(120% 90% at 50% 0%,#1b1712 0%,#0e0d0c 70%);border:1px solid rgba(255,209,92,.25);box-shadow:inset 0 0 60px rgba(0,0,0,.7)}
+.fp__win{position:absolute;left:4%;right:16%;top:0;height:6px;border-radius:0 0 6px 6px;background:repeating-linear-gradient(90deg,rgba(150,200,255,.55) 0 14%,transparent 14% 16%);box-shadow:0 6px 18px rgba(140,190,255,.18)}
+.fp__lab{position:absolute;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,209,92,.55);font-weight:600}
+.fp__bar{position:absolute;right:2.5%;top:14%;bottom:30%;width:9%;border-radius:12px;background:linear-gradient(180deg,#3a2a12,#201708);border:1px solid rgba(255,209,92,.35);display:grid;place-items:center;writing-mode:vertical-rl;font-size:12px;letter-spacing:.2em;color:#ffd15c;text-transform:uppercase}
+.fp__door{position:absolute;right:4%;bottom:0;width:12%;height:5px;background:#ffd15c;border-radius:6px 6px 0 0;box-shadow:0 -6px 18px rgba(255,209,92,.4)}
+.fp__stairs{position:absolute;right:2.5%;bottom:9%;width:9%;height:16%;border-radius:8px;border:1px dashed rgba(255,209,92,.35);background:repeating-linear-gradient(0deg,rgba(255,209,92,.12) 0 3px,transparent 3px 9px)}
+.tb{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border:0;background:none;padding:0;width:var(--w);height:var(--h);color:#f3ead8;animation:tbIn .55s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i) * 45ms)}
+@keyframes tbIn{from{opacity:0;transform:translate(-50%,-50%) scale(.4)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.tb__top{position:absolute;inset:15%;border-radius:12px;background:linear-gradient(160deg,#3b2c16,#1c150b);border:1.5px solid rgba(255,209,92,.55);display:grid;place-items:center;transition:transform .3s,box-shadow .3s,background .3s,border-color .3s;box-shadow:0 8px 18px -8px #000}
+.tb--r .tb__top{border-radius:50%}
+.tb__n{font:700 clamp(13px,1.6vw,18px)/1 var(--hf);color:#ffe6a3}
+.tb__s{display:block;font-size:10px;opacity:.6;margin-top:2px;text-align:center;white-space:nowrap}
+@media (max-width:720px){.tb__s{display:none}}
+.ch{position:absolute;width:16%;height:16%;min-width:8px;min-height:8px;border-radius:50%;background:rgba(255,209,92,.4);left:var(--cx);top:var(--cy);transform:translate(-50%,-50%);transition:background .3s}
+.tb:hover .tb__top{transform:scale(1.06);box-shadow:0 0 0 4px rgba(255,209,92,.12),0 10px 24px -8px #000}
+.tb.busy{cursor:not-allowed}
+.tb.busy .tb__top{background:repeating-linear-gradient(45deg,#1c1a18 0 6px,#141210 6px 12px);border-color:rgba(255,255,255,.12)}
+.tb.busy .tb__n{color:rgba(255,255,255,.35)}
+.tb.busy .ch{background:rgba(255,255,255,.12)}
+.tb.small .tb__top{border-style:dashed;opacity:.55}
+.tb.sel .tb__top{background:linear-gradient(160deg,#ffe08a,#d89a2c);border-color:#fff3cf;box-shadow:0 0 0 6px rgba(255,209,92,.18),0 0 40px rgba(255,190,60,.55)}
+.tb.sel .tb__n{color:#1a1206}.tb.sel .tb__s{color:#1a1206;opacity:.8}
+.tb.sel .ch{background:#ffd15c}
+.tb.sel::after{content:"";position:absolute;inset:6%;border-radius:50%;border:2px solid rgba(255,209,92,.7);animation:tbPulse 1.8s ease-out infinite}
+.tb--l.sel::after,.tb--s.sel::after{border-radius:16px}
+@keyframes tbPulse{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.fp__lg{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:13px;color:rgba(243,234,216,.65)}
+.fp__lg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1.5px solid rgba(255,209,92,.55);background:#2a1f10}
+.fp__lg i.b{background:repeating-linear-gradient(45deg,#2a2622 0 3px,#151311 3px 6px);border-color:rgba(255,255,255,.15)}
+.fp__lg i.s{background:#ffd15c;border-color:#fff3cf}
+.fp__st{min-height:20px;font-size:13px;color:rgba(255,209,92,.8);margin-top:6px}
+@media (max-width:640px){
+ .fp{aspect-ratio:66/100}
+ .tb{left:var(--my);top:var(--mx);width:var(--mw);height:var(--mh)}
+ .fp__win{left:0;top:4%;bottom:16%;right:auto;width:6px;height:auto;border-radius:0 6px 6px 0;background:repeating-linear-gradient(180deg,rgba(150,200,255,.55) 0 14%,transparent 14% 16%)}
+ .fp__bar{right:auto;left:14%;top:auto;bottom:2.5%;width:auto;right:30%;height:7%;writing-mode:horizontal-tb}
+ .fp__door{right:auto;left:auto;bottom:4%;right:0;width:5px;height:12%;border-radius:6px 0 0 6px}
+ .fp__stairs{right:2.5%;bottom:2.5%;width:22%;height:7%}
+}
+/* сводка и форма */
+.rsum{display:grid;gap:12px}
+.rsum__sel{border-radius:16px;padding:14px;background:rgba(255,209,92,.06);border:1px dashed rgba(255,209,92,.35);min-height:76px;display:grid;align-content:center;transition:background .3s,border-color .3s}
+.rsum__sel.ok{background:linear-gradient(135deg,rgba(255,209,92,.16),rgba(255,209,92,.04));border-style:solid;border-color:rgba(255,209,92,.6)}
+.rsum__sel b{font:700 20px var(--hf);color:#ffe6a3}
+.rsum__sel span{color:rgba(243,234,216,.7);font-size:14px}
+.rf{display:grid;gap:10px}
+.rf label{display:grid;gap:5px;font-size:13px;color:rgba(243,234,216,.65)}
+.rin{width:100%;min-height:48px;border-radius:14px;border:1px solid rgba(255,209,92,.22);background:rgba(0,0,0,.35);color:#f3ead8;padding:10px 14px;outline:none;transition:border-color .25s,box-shadow .25s}
+.rin:focus{border-color:#ffd15c;box-shadow:0 0 0 4px rgba(255,209,92,.12)}
+.rin::placeholder{color:rgba(243,234,216,.35)}
+select.rin option{background:#16130f}
+.rbtn{position:relative;overflow:hidden;border:0;border-radius:16px;min-height:54px;font-weight:700;font-size:16px;color:#1a1206;background:linear-gradient(180deg,#ffe08a,#e0a634);box-shadow:0 14px 30px -14px rgba(255,190,60,.8);display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s,filter .2s}
+.rbtn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.rbtn:disabled{filter:grayscale(.6) brightness(.7);cursor:not-allowed;transform:none}
+.rbtn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:rsSweep 3.2s ease-in-out infinite}
+@keyframes rsSweep{0%,60%{left:-60%}100%{left:130%}}
+.rbtn svg{width:20px;height:20px}
+.rfine{font-size:12.5px;color:rgba(243,234,216,.5);text-align:center;margin:0}
+/* 2 этаж */
+.rsv2{grid-template-columns:minmax(0,1.1fr) minmax(300px,1fr);gap:22px;align-items:start}
+@media (max-width:960px){.rsv2{grid-template-columns:minmax(0,1fr)}}
+.hall{position:relative;border-radius:22px;overflow:hidden;min-height:340px;border:1px solid rgba(255,209,92,.25);display:grid;align-content:end}
+.hall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(1.05);transform:scale(1.04);animation:hallZoom 20s ease-in-out infinite alternate}
+@keyframes hallZoom{to{transform:scale(1.14)}}
+.hall__b{position:relative;padding:22px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.88) 45%)}
+.hall__b h3{font-size:clamp(24px,3vw,32px);color:#ffe6a3}
+.hall__b p{margin:6px 0 0;color:rgba(243,234,216,.8)}
+.hall__k{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hall__k span{border:1px solid rgba(255,209,92,.35);background:rgba(0,0,0,.35);backdrop-filter:blur(4px);border-radius:999px;padding:5px 12px;font-size:13px}
+.sets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+@media (max-width:520px){.sets{gap:6px}.set{padding:10px 4px}.set b{font-size:19px}.set i{font-size:10.5px;display:block;line-height:1.25}.set small{font-size:10.5px}}
+.set{border-radius:16px;padding:14px 12px;text-align:center;border:1px solid rgba(255,209,92,.22);background:rgba(255,255,255,.03);transition:transform .3s,border-color .3s,background .3s,box-shadow .3s}
+.set small{display:block;font-size:12px;color:rgba(243,234,216,.6);text-transform:uppercase;letter-spacing:.06em}
+.set b{display:block;font:700 26px/1.2 var(--hf);color:#ffe6a3;margin:4px 0 0}
+.set i{font-style:normal;font-size:12.5px;color:rgba(243,234,216,.6)}
+.set.on{border-color:#ffd15c;background:linear-gradient(160deg,rgba(255,209,92,.2),rgba(255,209,92,.04));transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(255,190,60,.7)}
+.incl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+@media (max-width:520px){.incl{grid-template-columns:1fr 1fr}}
+.incl div{border-radius:14px;padding:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,209,92,.14);font-size:13.5px;line-height:1.3}
+.incl b{display:block;font:700 22px var(--hf);color:#ffd15c}
+.hcal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.hcal .w{font-size:11px;text-align:center;color:rgba(243,234,216,.45);text-transform:uppercase;padding:2px 0}
+.hd{aspect-ratio:1;border-radius:10px;border:1px solid rgba(255,209,92,.15);background:rgba(255,255,255,.03);color:#f3ead8;font-weight:600;font-size:14px;transition:all .2s;padding:0}
+.hd:hover:not(:disabled){border-color:#ffd15c}
+.hd:disabled{opacity:.25;cursor:default}
+.hd.busy{background:repeating-linear-gradient(45deg,#2a1414 0 4px,#170c0c 4px 8px);color:rgba(255,255,255,.35);border-color:rgba(196,19,47,.4)}
+.hd.sel{background:linear-gradient(180deg,#ffe08a,#e0a634);color:#1a1206;border-color:transparent;box-shadow:0 8px 18px -8px rgba(255,190,60,.9)}
+.hcal__h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.hcal__h b{font:700 18px var(--hf);color:#ffe6a3;text-transform:capitalize}
+.hcal__h button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,209,92,.3);background:none;color:#ffd15c}
+.hcal__h button:disabled{opacity:.3}
+.rng{width:100%;accent-color:#ffd15c}
+.rtot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(255,209,92,.08);border:1px solid rgba(255,209,92,.25)}
+.rtot span{font-size:13.5px;color:rgba(243,234,216,.7)}
+.rtot b{font:700 26px var(--hf);color:#ffe6a3;transition:transform .25s}
+.rtot b.bump{animation:bump .35s}
+@keyframes bump{50%{transform:scale(1.12)}}
+/* успех */
+.rok{display:grid;justify-items:center;text-align:center;gap:10px;padding:26px 10px}
+.rok svg.ck{width:84px;height:84px}
+.rok .ck circle{fill:none;stroke:#ffd15c;stroke-width:3;stroke-dasharray:240;stroke-dashoffset:240;animation:ckD .8s ease forwards}
+.rok .ck path{fill:none;stroke:#ffd15c;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:ckD .5s .6s ease forwards}
+@keyframes ckD{to{stroke-dashoffset:0}}
+.rok h3{color:#ffe6a3;font-size:24px}
+.rok p{margin:0;color:rgba(243,234,216,.75)}
+.rok a,.rok button{margin-top:6px}
+.rghost{border:1px solid rgba(255,209,92,.35);background:none;color:#ffd15c;border-radius:14px;padding:10px 16px;font-weight:600;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.rerr{color:#ff9a8a;font-size:13.5px;min-height:18px;margin:0}
+@media (prefers-reduced-motion:reduce){.rs::before,.rs__t,.rbtn::after,.hall img,.tb.sel::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -460,6 +615,7 @@ textarea.inp{min-height:84px;resize:vertical}
       <span class="logo__t"><b>Tumar</b><small>мейрамхана</small></span>
     </a>
     <nav class="nav" id="nav" aria-label="Разделы">
+      <a href="#tables">Столики</a>
       <a href="#menu">Меню</a>
       <a href="#banket">Банкеты</a>
       <a href="#book">Даты и бронь</a>
@@ -489,8 +645,9 @@ textarea.inp{min-height:84px;resize:vertical}
           <a class="chip" href="#contacts"><svg><use href="#i-pin"/></svg>ул. Есима Шайкина, 43а</a>
         </div>
         <div class="hero__btns">
-          <a class="btn btn--gold" href="#book"><svg><use href="#i-cal"/></svg>Свободные даты и бронь</a>
+          <a class="btn btn--gold" href="#tables"><svg><use href="#i-cal"/></svg>Забронировать столик</a>
           <a class="btn btn--line" href="#menu">Меню и цены</a>
+          <a class="btn btn--line" href="#book">Даты банкетов</a>
         </div>
       </div>
       <figure class="arch">
@@ -502,6 +659,95 @@ textarea.inp{min-height:84px;resize:vertical}
       </figure>
     </div>
     <div class="band" aria-hidden="true"></div>
+  </section>
+
+  <section class="rs" id="tables" aria-labelledby="rsT">
+    <div class="wrap">
+      <div class="rs__head reveal">
+        <span class="sec__kz">Орын брондау</span>
+        <h2 class="rs__t" id="rsT">Забронируйте столик</h2>
+        <p class="rs__lead">Выберите этаж, дату и время — свободные столики видно сразу. Бронь бесплатная, администратор подтвердит звонком.</p>
+        <span class="rs__orn" aria-hidden="true"></span>
+      </div>
+      <div class="fl reveal" role="group" aria-label="Этаж">
+        <span class="fl__pill" id="flPill" aria-hidden="true"></span>
+        <button type="button" data-fl="1" aria-pressed="true">1 этаж · Кафе<small>14 столиков</small></button>
+        <button type="button" data-fl="2" aria-pressed="false">2 этаж · Банкетный зал<small>20–30 гостей</small></button>
+      </div>
+
+      <div class="rsv rsv1 on" id="rsv1">
+        <div class="gl">
+          <p class="rlab">Дата</p>
+          <div class="dstrip" id="tDates"></div>
+          <p class="rlab">Время</p>
+          <div class="tstrip" id="tTimes"></div>
+          <div class="gst"><p class="rlab" style="margin:0">Гостей</p><div class="stp"><button type="button" data-g="-1" aria-label="Меньше гостей">−</button><output id="tG">2</output><button type="button" data-g="1" aria-label="Больше гостей">+</button></div><span class="rnote" id="tGn"></span></div>
+          <div class="fp" id="fp" role="group" aria-label="План зала 1 этажа">
+            <span class="fp__win" aria-hidden="true"></span>
+            <span class="fp__bar" aria-hidden="true">Бар · касса</span>
+            <span class="fp__stairs" aria-hidden="true"></span>
+            <span class="fp__door" aria-hidden="true"></span>
+          </div>
+          <div class="fp__lg"><span><i></i>свободен</span><span><i class="b"></i>занят на это время</span><span><i class="s"></i>ваш выбор</span></div>
+          <p class="fp__st" id="fpSt" aria-live="polite"></p>
+        </div>
+        <div class="gl rsum" id="tSum">
+          <h3>Ваша бронь</h3>
+          <div class="rsum__sel" id="tSel"><span>Выберите свободный столик на плане</span></div>
+          <form class="rf" id="tForm" novalidate>
+            <label>Ваше имя<input class="rin" id="tNm" autocomplete="name" placeholder="Например, Айгерим"></label>
+            <label>Телефон<input class="rin" id="tPh" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __"></label>
+            <label>Пожелание<input class="rin" id="tCm" placeholder="Например: детский стульчик, день рождения"></label>
+            <input class="hp" id="tWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="rerr" id="tErr" role="alert"></p>
+            <button class="rbtn" type="submit" id="tGo" disabled><svg><use href="#i-check"/></svg>Забронировать столик</button>
+            <p class="rfine">Столик держим 15 минут после указанного времени.</p>
+          </form>
+        </div>
+      </div>
+
+      <div class="rsv rsv2" id="rsv2">
+        <div>
+          <div class="hall">
+            <img data-img="g_banquet" alt="Банкетный зал ресторана Тумар" loading="lazy">
+            <div class="hall__b">
+              <h3>Банкетный зал · 2 этаж</h3>
+              <p>Отдельный зал для тоев, юбилеев и праздников. Комфортный зал, отличный сервис и вкусная кухня.</p>
+              <div class="hall__k"><span>20–30 гостей</span><span>Весь этаж — ваш</span><span>Банкетный сет от 10 человек</span></div>
+            </div>
+          </div>
+          <div class="gl" style="margin-top:16px">
+            <h3>Банкетный сет</h3>
+            <div class="sets" id="hSets">
+              <div class="set" data-set="0"><small>Пн – Чт</small><b>7 000 ₸</b><i>на персону · от 10 чел.</i></div>
+              <div class="set" data-set="1"><small>Пятница</small><b>8 500 ₸</b><i>на персону</i></div>
+              <div class="set" data-set="2"><small>Сб – Вс</small><b>9 500 ₸</b><i>расширенное меню</i></div>
+            </div>
+            <div class="incl"><div><b>4 + 3</b>салата и закуски</div><div><b>2</b>горячих блюда</div><div><b>✓</b>баурсаки и хлеб от нас</div></div>
+          </div>
+        </div>
+        <div class="gl rsum">
+          <h3>Бронь зала</h3>
+          <div class="hcal__h"><button type="button" id="hPrev" aria-label="Предыдущий месяц">‹</button><b id="hTitle"></b><button type="button" id="hNext" aria-label="Следующий месяц">›</button></div>
+          <div class="hcal" id="hCal"></div>
+          <p class="rlab" style="margin-top:14px">Гостей: <b id="hGv" style="color:#ffe6a3">20</b></p>
+          <input class="rng" id="hG" type="range" min="10" max="30" value="20" aria-label="Количество гостей">
+          <div class="rtot"><span id="hTotL">Выберите дату</span><b id="hTot">—</b></div>
+          <form class="rf" id="hForm" novalidate>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <label>Праздник<select class="rin" id="hTp"></select></label>
+              <label>Начало<input class="rin" id="hTm" type="time" value="18:00"></label>
+            </div>
+            <label>Ваше имя<input class="rin" id="hNm" autocomplete="name"></label>
+            <label>Телефон<input class="rin" id="hPh" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __"></label>
+            <input class="hp" id="hWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="rerr" id="hErr" role="alert"></p>
+            <button class="rbtn" type="submit" id="hGo" disabled><svg><use href="#i-cal"/></svg>Забронировать зал</button>
+            <p class="rfine">Дата закрепляется после звонка администратора.</p>
+          </form>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="sec" id="banket">
@@ -527,6 +773,7 @@ textarea.inp{min-height:84px;resize:vertical}
           <div class="bk__btns">
             <a class="btn btn--lz" href="#book"><svg><use href="#i-cal"/></svg>Проверить дату</a>
             <button class="btn btn--ghost" type="button" data-goto-menu="banket">Банкетное меню</button>
+            <button class="btn btn--gold" type="button" data-open-hall>Банкетный сет — от 7 000 ₸ / персона</button>
           </div>
         </div>
       </div>
@@ -722,7 +969,7 @@ const CFG = {
   map: 'Tumar, Пресновка, улица Есима Шайкина, 43а'
 };
 const MENU_DEFAULT = [{"id":"cafe","title":"Кафе — каждый день","note":"Горячие обеды, выпечка, пицца и суши. Можно поесть в зале или взять с собой.","cats":[{"id":"soup","t":"Первые блюда","items":[{"id":"borsch","n":"Борщ","p":800,"img":"borsch"},{"id":"pelmeni","n":"Пельмени с бульоном","p":800,"img":"pelmeni"},{"id":"solyanka","n":"Солянка мясная сборная","p":750,"img":"solyanka"},{"id":"lapsha","n":"Лапша домашняя","p":500,"img":"lapsha"},{"id":"rassolnik","n":"Рассольник","p":500,"img":"rassolnik"}]},{"id":"main","t":"Вторые блюда","items":[{"id":"thai","n":"Мясо по-тайски","p":2000,"img":"thai"},{"id":"lagman","n":"Лагман","p":1500,"img":"lagman"},{"id":"plov","n":"Плов","p":1300,"img":"plov"},{"id":"manty","n":"Манты","p":1500,"img":"manty"},{"id":"kotleta","n":"Котлета домашняя с гарниром","p":1500,"img":"kotleta"},{"id":"gulyash","n":"Гуляш с гарниром","p":1500,"img":"gulyash"}]},{"id":"salad","t":"Салаты","items":[{"id":"meri","n":"Мери","p":700,"img":"meri"},{"id":"morkov","n":"Морковь по-корейски","p":700,"u":"150 г","img":"morkov"},{"id":"ovoshnoy","n":"Овощной","p":700,"img":"ovoshnoy"},{"id":"narezka_c","n":"Овощная нарезка","p":700,"img":"narezka_c"}]},{"id":"bake","t":"Выпечка","items":[{"id":"samsa","n":"Самса","p":400,"img":"samsa","hit":true},{"id":"belyash","n":"Беляш","p":400,"img":"belyash"},{"id":"cheburek","n":"Чебурек","p":400,"img":"cheburek"},{"id":"sosiska","n":"Сосиска в тесте","p":350,"img":"sosiska"},{"id":"hotdog","n":"Хот-дог","p":300,"img":"hotdog"},{"id":"kurnik","n":"Курник","p":300,"img":"kurnik"},{"id":"pirog","n":"Пирог творожный","p":600,"u":"кусок","img":"pirog"},{"id":"bliny","n":"Блины со сгущёнкой","p":500,"u":"2 шт","img":"bliny"},{"id":"hleb","n":"Хлеб","p":30,"u":"1 шт","img":"hleb"}]},{"id":"pizza","t":"Пицца","items":[{"id":"pizza_slice","n":"Пицца кусочком","p":400,"u":"кусок","img":"pizza_slice"},{"id":"pz_assorti","n":"Пицца «Ассорти»","p":3600,"img":"pz_assorti"},{"id":"pz_chicken","n":"Пицца «Курица с сыром»","p":3500,"img":"pz_chicken"},{"id":"pz_kolbasa","n":"Пицца «С колбасой»","p":3500,"img":"pz_kolbasa"}]},{"id":"sushi","t":"Суши","items":[{"id":"philadelphia","n":"Филадельфия","p":4000,"img":"philadelphia"},{"id":"california","n":"Калифорния","p":3500,"img":"california"},{"id":"sake","n":"Сяке-маки","p":3500,"img":"sake"}]},{"id":"grill","t":"Шашлык и донер","items":[{"id":"okorochka","n":"Шашлык из окорочка","p":1700,"img":"okorochka"},{"id":"doner_beef","n":"Донер с говядиной","p":1200,"img":"doner_beef","hit":true},{"id":"doner","n":"Донер","p":1300,"img":"doner"},{"id":"fries","n":"Картошка фри","p":800,"u":"150 г","img":"fries"}]}]},{"id":"banket","title":"Банкетное меню","note":"Для тоев, юбилеев и праздников. Цена указана за блюдо; у некоторых блюд — на сколько человек. Где цены нет, её скажет администратор.","cats":[{"id":"hot","t":"Горячее","items":[{"id":"tumar","n":"Тумар","d":"Фирменное блюдо: запечённый картофель, жареные манты, рис, ризотто, говядина в специальном соусе и овощи","p":35000,"u":"на 12 человек","img":"tumar","hit":true},{"id":"beshbarmak","n":"Бешпармак с особым приготовлением","p":48000,"u":"на 12 человек","img":"beshbarmak","hit":true},{"id":"shashlyk_as","n":"Шашлычное ассорти и люля-кебаб","d":"Баранина — рёбра, говядина — филе, курица — крылышки; люля-кебаб, огурцы, помидоры, маринованный лук, запечённый картофель","p":22000,"u":"на 12 человек","img":"shashlyk_as","hit":true},{"id":"sirne","n":"Сірне","d":"Мясо с овощами: картофель, морковь, лук, болгарский перец, манты-розочки","p":null,"img":"sirne","hit":true},{"id":"karp","n":"Карп фаршированный запечённый","d":"С овощами","p":15000,"u":"на 10 человек","img":"karp"},{"id":"kur_as","n":"Куриное ассорти","d":"Голень, крылья, бедро","p":8000,"u":"на 12 человек","img":"kur_as"},{"id":"utka","n":"Утка жареная","d":"Овощи, зелень","p":null,"img":"utka"},{"id":"gus","n":"Гусь по-королевски","d":"С запечёнными овощами и фруктами на гриле, хрустящими картофельными шариками (брокколи, баклажан, груша, яблоко)","p":null,"img":"gus"},{"id":"rebra","n":"Тушёные рёбра в винном соусе","d":"Со стейками-медальонами, запечёнными картофельными дольками и овощами на гриле (цукини, перец, помидор, кабачок)","p":3500,"u":"порция","img":"rebra"},{"id":"sudak","n":"Судак запечённый в сливочно-чесночном соусе","d":"С грибами на гриле и тушёными овощами (морковь, лук, стручковая фасоль)","p":3500,"u":"порция","img":"sudak"},{"id":"red_fish","n":"Стейк из красной рыбы","p":4500,"img":"red_fish"},{"id":"morskoy","n":"Морской язык с овощами в духовке","p":null,"img":"morskoy"},{"id":"kur_file","n":"Куриное филе, фаршированное овощами","d":"Рулетики","p":4500,"img":"kur_file"},{"id":"otbivnoe","n":"Мясо отбивное с овощами и гарниром","p":3500,"img":"otbivnoe"},{"id":"steak","n":"Стейк из свинины","d":"Запечённый с овощами и картофелем","p":3500,"img":"steak"},{"id":"thai_b","n":"Мясо по-тайски","d":"Говядина, солёные огурцы, лук, морковь, болгарский перец, соевый соус","p":2500,"img":"thai_b"},{"id":"damlyama","n":"Дамляма","d":"Говяжьи рёбра, помидоры, капуста, болгарский перец, лук, морковь","p":2500,"img":"damlyama"},{"id":"zapekanka","n":"Запеканка с отбивным мясом и овощами","d":"Картошка, морковь, грибы, лук, майонез, сыр","p":2500,"u":"порция","img":"zapekanka"},{"id":"gusarchiki","n":"Гусарчики","d":"Котлета, картофельное пюре, грибы, овощи, сыр","p":null,"img":"gusarchiki"},{"id":"hinkali","n":"Хинкали на дрожжевом тесте","d":"Фарш, зелень, чеснок, лук","p":null,"img":"hinkali"},{"id":"manty_b","n":"Манты","p":null,"u":"за 1 шт","img":"manty_b"},{"id":"golubcy","n":"Голубцы","p":500,"u":"1 шт","img":"golubcy"},{"id":"shnicel","n":"Куриные шницели в панировке","p":null,"img":"shnicel"}]},{"id":"cold","t":"Холодные закуски","items":[{"id":"rulet_as","n":"Ассорти рулетов","d":"Рулет яичный (яйцо, мясной фарш), рулет морковный (морковь, майонез, плавленый сыр)","p":4500,"img":"rulet_as"},{"id":"rulet_kur","n":"Рулет с курицей","d":"Яйцо, мука, морковь, курица, грибы, растительное масло","p":3500,"img":"rulet_kur"},{"id":"fish_as","n":"Ассорти из рыбы","d":"Сельдь, красная рыба, скумбрия, оливки, лимон","p":3200,"img":"fish_as"},{"id":"baklazhan","n":"Рулетики из баклажана","d":"«Тёщин язык», «павлиний хвост»","p":2500,"u":"12 шт","img":"baklazhan"},{"id":"lavash","n":"Лаваш с крабовыми палочками","d":"Лаваш, крабовые палочки, сыр, яйцо, зелень, майонез, чеснок","p":2500,"u":"12 шт","img":"lavash"},{"id":"buter","n":"Бутерброды ассорти","d":"Овощные","p":2500,"u":"12 шт","img":"buter"},{"id":"meshochki","n":"Блинные мешочки","d":"Блины, яйцо, крабовые палочки, огурец, майонез","p":2500,"u":"10 шт","img":"meshochki"},{"id":"furshet","n":"Тарталетки «Фуршетные»","d":"Курица, яйцо, морковь, шампиньоны, майонез, зелень","p":1500,"u":"12 шт","img":"furshet"},{"id":"tort_pechen","n":"Торт из печени","d":"Куриная печень, лук, чеснок, морковь, яйцо, грибы, сыр, маслины, зелень, майонез","p":4500,"img":"tort_pechen"},{"id":"tort_blin","n":"Торт блинный","d":"Говяжий фарш, блины, лук, яйцо, сыр, шампиньоны, майонез","p":3000,"img":"tort_blin"},{"id":"syr_myaso","n":"Сырное и мясное ассорти","p":4000,"img":"syr_myaso"},{"id":"frukty","n":"Фруктовая нарезка","p":4000,"img":"frukty"},{"id":"narezka_b","n":"Овощная нарезка","p":3000,"img":"narezka_b"}]},{"id":"salads","t":"Салаты","items":[{"id":"elochka","n":"Ёлочка","d":"Варёный картофель, кукуруза, яйцо, копчёная грудка, майонез, плавленый сыр, укроп, гранат, чипсы","p":null,"img":"elochka"},{"id":"alatau","n":"Алатау","d":"Солёные огурцы, сыр, помидоры, листья салата, курица, сыр чечил, майонез","p":null,"img":"alatau"},{"id":"gnezdo","n":"Гнездо глухаря","d":"Картофель соломкой, куриное мясо, красный лук, кукуруза, свежий огурец, яйцо, сыр, майонез","p":null,"img":"gnezdo"},{"id":"sinee_more","n":"У синего моря","d":"Морская капуста, тигровые креветки, крабовое мясо, яйца, грецкий орех, майонез, чеснок, лимон","p":null,"img":"sinee_more"},{"id":"shahinya","n":"Шахиня","d":"Ананас, варёная курица, чернослив, болгарский перец, майонез, миндаль","p":null,"img":"shahinya"},{"id":"kapriz","n":"Каприз","d":"Куриная печень, болгарский перец, огурец, морковь по-корейски, помидоры, стручковая фасоль, соевый соус","p":null,"img":"kapriz"},{"id":"tbilisi","n":"Тбилиси","d":"Кинза, чеснок, говядина, болгарский перец, грецкие орехи, растительное масло, маринованная фасоль","p":null,"img":"tbilisi"},{"id":"banketny","n":"Банкетный","d":"Говядина, солёные огурцы, маринованная фасоль, болгарский перец, помидоры, оливковое масло, соевый соус","p":null,"img":"banketny"},{"id":"budapesht","n":"Будапештский","d":"Говядина, грибы, солёные огурцы, болгарский перец, помидоры, маслины, лук, лимон, оливковое масло","p":null,"img":"budapesht"},{"id":"cezar","n":"Цезарь с курицей","d":"Куриное филе, помидоры, сыр, сухарики, майонез с чесноком","p":null,"img":"cezar"},{"id":"grecheskiy","n":"Греческий","d":"Болгарский перец, брынза, огурцы, помидоры, маслины, оливковое масло","p":null,"img":"grecheskiy"},{"id":"olivie","n":"Оливье","d":"Картофель, яйцо, копчёное мясо, свежие огурцы, зелёный горошек, майонез","p":null,"img":"olivie"},{"id":"morkov_he","n":"Морковь хе с мясом","p":null,"img":"morkov_he"},{"id":"muer","n":"Муэр","d":"Древесные грибы, курица, соевый соус","p":null,"img":"muer"},{"id":"vitamin","n":"Витаминный","d":"Свежая капуста, свёкла, болгарский перец, лук, чеснок, горошек, зелень, морковь по-корейски","p":null,"img":"vitamin"}]}]}];
-const IMG = {"alatau":"img/d_alatau.webp","baklazhan":"img/d_baklazhan.webp","banketny":"img/d_banketny.webp","belyash":"img/d_belyash.webp","beshbarmak":"img/d_beshbarmak.webp","bliny":"img/d_bliny.webp","borsch":"img/d_borsch.webp","budapesht":"img/d_budapesht.webp","buter":"img/d_buter.webp","california":"img/d_california.webp","cezar":"img/d_cezar.webp","cheburek":"img/d_cheburek.webp","damlyama":"img/d_damlyama.webp","doner":"img/d_doner.webp","doner_beef":"img/d_doner_beef.webp","elochka":"img/d_elochka.webp","fish_as":"img/d_fish_as.webp","fries":"img/d_fries.webp","frukty":"img/d_frukty.webp","furshet":"img/d_furshet.webp","gnezdo":"img/d_gnezdo.webp","golubcy":"img/d_golubcy.webp","grecheskiy":"img/d_grecheskiy.webp","gulyash":"img/d_gulyash.webp","gus":"img/d_gus.webp","gusarchiki":"img/d_gusarchiki.webp","hinkali":"img/d_hinkali.webp","hleb":"img/d_hleb.webp","hotdog":"img/d_hotdog.webp","kapriz":"img/d_kapriz.webp","karp":"img/d_karp.webp","kotleta":"img/d_kotleta.webp","kur_as":"img/d_kur_as.webp","kur_file":"img/d_kur_file.webp","kurnik":"img/d_kurnik.webp","lagman":"img/d_lagman.webp","lapsha":"img/d_lapsha.webp","lavash":"img/d_lavash.webp","manty":"img/d_manty.webp","manty_b":"img/d_manty_b.webp","meri":"img/d_meri.webp","meshochki":"img/d_meshochki.webp","morkov":"img/d_morkov.webp","morkov_he":"img/d_morkov_he.webp","morskoy":"img/d_morskoy.webp","muer":"img/d_muer.webp","narezka_b":"img/d_narezka_b.webp","narezka_c":"img/d_narezka_c.webp","okorochka":"img/d_okorochka.webp","olivie":"img/d_olivie.webp","otbivnoe":"img/d_otbivnoe.webp","ovoshnoy":"img/d_ovoshnoy.webp","pelmeni":"img/d_pelmeni.webp","philadelphia":"img/d_philadelphia.webp","pirog":"img/d_pirog.webp","pizza_slice":"img/d_pizza_slice.webp","plov":"img/d_plov.webp","pz_assorti":"img/d_pz_assorti.webp","pz_chicken":"img/d_pz_chicken.webp","pz_kolbasa":"img/d_pz_kolbasa.webp","rassolnik":"img/d_rassolnik.webp","rebra":"img/d_rebra.webp","red_fish":"img/d_red_fish.webp","rulet_as":"img/d_rulet_as.webp","rulet_kur":"img/d_rulet_kur.webp","sake":"img/d_sake.webp","samsa":"img/d_samsa.webp","shahinya":"img/d_shahinya.webp","shashlyk_as":"img/d_shashlyk_as.webp","shnicel":"img/d_shnicel.webp","sinee_more":"img/d_sinee_more.webp","sirne":"img/d_sirne.webp","solyanka":"img/d_solyanka.webp","sosiska":"img/d_sosiska.webp","steak":"img/d_steak.webp","sudak":"img/d_sudak.webp","syr_myaso":"img/d_syr_myaso.webp","tbilisi":"img/d_tbilisi.webp","thai":"img/d_thai.webp","thai_b":"img/d_thai_b.webp","tort_blin":"img/d_tort_blin.webp","tort_pechen":"img/d_tort_pechen.webp","tumar":"img/d_tumar.webp","utka":"img/d_utka.webp","vitamin":"img/d_vitamin.webp","zapekanka":"img/d_zapekanka.webp","hero_poster":"img/hero_poster.webp","g_facade":"img/g_facade.webp","g_entrance":"img/g_entrance.webp","g_banquet":"img/g_banquet.webp","g_v1":"img/g_v1.webp","g_v2":"img/g_v2.webp"};
+const IMG = {"alatau": "img/d_alatau.webp", "baklazhan": "img/d_baklazhan.webp", "banketny": "img/d_banketny.webp", "belyash": "https://images.unsplash.com/photo-1769254870299-338bfd99aabd?w=640&h=480&fit=crop&q=72&auto=format", "beshbarmak": "img/d_beshbarmak.webp", "bliny": "https://images.unsplash.com/photo-1673646961466-2a6cf9b55f0b?w=640&h=480&fit=crop&q=72&auto=format", "borsch": "https://images.unsplash.com/photo-1648726445011-9fbf3a5ddb90?w=640&h=480&fit=crop&q=72&auto=format", "budapesht": "img/d_budapesht.webp", "buter": "https://images.unsplash.com/photo-1507758138701-265f359b64ba?w=640&h=480&fit=crop&q=72&auto=format", "california": "https://images.unsplash.com/photo-1559410545-0bdcd187e0a6?w=640&h=480&fit=crop&q=72&auto=format", "cezar": "https://images.unsplash.com/photo-1605291535065-e1d52d2b264a?w=640&h=480&fit=crop&q=72&auto=format", "cheburek": "img/d_cheburek.webp", "damlyama": "img/d_damlyama.webp", "doner": "https://images.unsplash.com/photo-1719282431565-3b30bb7d2658?w=640&h=480&fit=crop&q=72&auto=format", "doner_beef": "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=640&h=480&fit=crop&q=72&auto=format", "elochka": "img/d_elochka.webp", "fish_as": "https://images.unsplash.com/photo-1661871010845-0630e9a4eb7b?w=640&h=480&fit=crop&q=72&auto=format", "fries": "https://images.unsplash.com/photo-1598679253544-2c97992403ea?w=640&h=480&fit=crop&q=72&auto=format", "frukty": "https://images.unsplash.com/photo-1562629595-ba188068fb33?w=640&h=480&fit=crop&q=72&auto=format", "furshet": "https://images.unsplash.com/photo-1650847897525-64244fc9f8df?w=640&h=480&fit=crop&q=72&auto=format", "gnezdo": "img/d_gnezdo.webp", "golubcy": "https://images.unsplash.com/photo-1622220736031-714bcc9f96b0?w=640&h=480&fit=crop&q=72&auto=format", "grecheskiy": "https://images.unsplash.com/photo-1778449532114-430396ada55b?w=640&h=480&fit=crop&q=72&auto=format", "gulyash": "img/d_gulyash.webp", "gus": "https://images.unsplash.com/photo-1611489142329-5f62cfa43e6e?w=640&h=480&fit=crop&q=72&auto=format", "gusarchiki": "img/d_gusarchiki.webp", "hinkali": "https://images.unsplash.com/photo-1762206083047-d83b6db1f757?w=640&h=480&fit=crop&q=72&auto=format", "hleb": "https://images.unsplash.com/photo-1616841888027-89693dec0827?w=640&h=480&fit=crop&q=72&auto=format", "hotdog": "https://images.unsplash.com/photo-1599599810694-b5b37304c041?w=640&h=480&fit=crop&q=72&auto=format", "kapriz": "img/d_kapriz.webp", "karp": "img/d_karp.webp", "kotleta": "https://images.unsplash.com/photo-1610671338325-e7e30638506d?w=640&h=480&fit=crop&q=72&auto=format", "kur_as": "https://images.unsplash.com/photo-1588767768106-1b20e51d9d68?w=640&h=480&fit=crop&q=72&auto=format", "kur_file": "img/d_kur_file.webp", "kurnik": "img/d_kurnik.webp", "lagman": "https://images.unsplash.com/photo-1607328874071-45a9cd600644?w=640&h=480&fit=crop&q=72&auto=format", "lapsha": "https://images.unsplash.com/photo-1766050586763-723571af4dde?w=640&h=480&fit=crop&q=72&auto=format", "lavash": "img/d_lavash.webp", "manty": "https://images.unsplash.com/photo-1616895427217-5318221a3e79?w=640&h=480&fit=crop&q=72&auto=format", "manty_b": "https://images.unsplash.com/photo-1616895427217-5318221a3e79?w=640&h=480&fit=crop&q=72&auto=format", "meri": "img/d_meri.webp", "meshochki": "img/d_meshochki.webp", "morkov": "https://images.unsplash.com/photo-1789990662414-f607ba6405f3?w=640&h=480&fit=crop&q=72&auto=format", "morkov_he": "img/d_morkov_he.webp", "morskoy": "img/d_morskoy.webp", "muer": "img/d_muer.webp", "narezka_b": "https://images.unsplash.com/photo-1610415946035-bad6fc9f5b8e?w=640&h=480&fit=crop&q=72&auto=format", "narezka_c": "https://images.unsplash.com/photo-1596033468570-33864de3c484?w=640&h=480&fit=crop&q=72&auto=format", "okorochka": "https://images.unsplash.com/photo-1696950170523-871034ce293c?w=640&h=480&fit=crop&q=72&auto=format", "olivie": "img/d_olivie.webp", "otbivnoe": "img/d_otbivnoe.webp", "ovoshnoy": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=640&h=480&fit=crop&q=72&auto=format", "pelmeni": "https://images.unsplash.com/photo-1716834092803-08c8dca5226f?w=640&h=480&fit=crop&q=72&auto=format", "philadelphia": "https://images.unsplash.com/photo-1729698597333-358449c1d0e8?w=640&h=480&fit=crop&q=72&auto=format", "pirog": "https://images.unsplash.com/photo-1647982913162-ee6c4140561c?w=640&h=480&fit=crop&q=72&auto=format", "pizza_slice": "https://images.unsplash.com/photo-1776810250102-7459c4e0edc9?w=640&h=480&fit=crop&q=72&auto=format", "plov": "https://images.unsplash.com/photo-1671048116858-e8ef69175b2d?w=640&h=480&fit=crop&q=72&auto=format", "pz_assorti": "https://images.unsplash.com/photo-1613564834361-9436948817d1?w=640&h=480&fit=crop&q=72&auto=format", "pz_chicken": "https://images.unsplash.com/photo-1652952561151-97e82f26c336?w=640&h=480&fit=crop&q=72&auto=format", "pz_kolbasa": "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=640&h=480&fit=crop&q=72&auto=format", "rassolnik": "img/d_rassolnik.webp", "rebra": "https://images.unsplash.com/photo-1593030668930-8130abedd2b0?w=640&h=480&fit=crop&q=72&auto=format", "red_fish": "https://images.unsplash.com/photo-1641898378716-1f38ec04bb0f?w=640&h=480&fit=crop&q=72&auto=format", "rulet_as": "img/d_rulet_as.webp", "rulet_kur": "img/d_rulet_kur.webp", "sake": "https://images.unsplash.com/photo-1653122024993-31e02aedb1ac?w=640&h=480&fit=crop&q=72&auto=format", "samsa": "https://images.unsplash.com/photo-1666190091090-1d312a4b04c2?w=640&h=480&fit=crop&q=72&auto=format", "shahinya": "img/d_shahinya.webp", "shashlyk_as": "https://images.unsplash.com/photo-1663999417474-aaebfcbd3ca0?w=640&h=480&fit=crop&q=72&auto=format", "shnicel": "https://images.unsplash.com/photo-1599921841143-819065a55cc6?w=640&h=480&fit=crop&q=72&auto=format", "sinee_more": "img/d_sinee_more.webp", "sirne": "img/d_sirne.webp", "solyanka": "https://images.unsplash.com/photo-1534939561126-855b8675edd7?w=640&h=480&fit=crop&q=72&auto=format", "sosiska": "https://images.unsplash.com/photo-1654870032501-ef9d2c93912e?w=640&h=480&fit=crop&q=72&auto=format", "steak": "https://images.unsplash.com/photo-1652378452875-5f80beafc549?w=640&h=480&fit=crop&q=72&auto=format", "sudak": "https://images.unsplash.com/photo-1659475828097-80636c630812?w=640&h=480&fit=crop&q=72&auto=format", "syr_myaso": "https://images.unsplash.com/photo-1774689338470-e4ae7d63670d?w=640&h=480&fit=crop&q=72&auto=format", "tbilisi": "img/d_tbilisi.webp", "thai": "https://images.unsplash.com/photo-1603246993190-638a8354b557?w=640&h=480&fit=crop&q=72&auto=format", "thai_b": "https://images.unsplash.com/photo-1603246993190-638a8354b557?w=640&h=480&fit=crop&q=72&auto=format", "tort_blin": "img/d_tort_blin.webp", "tort_pechen": "img/d_tort_pechen.webp", "tumar": "img/d_tumar.webp", "utka": "https://images.unsplash.com/photo-1614926994586-d0a318165f26?w=640&h=480&fit=crop&q=72&auto=format", "vitamin": "img/d_vitamin.webp", "zapekanka": "img/d_zapekanka.webp", "hero_poster": "img/hero_poster.webp", "g_facade": "img/g_facade.webp", "g_entrance": "img/g_entrance.webp", "g_banquet": "img/g_banquet.webp", "g_v1": "img/g_v1.webp", "g_v2": "img/g_v2.webp"};
 const EVENTS = ['Свадьба', 'Қыз ұзату', 'Беташар', 'Құдалық', 'Тұсаукесер', 'Сүндет той', 'Юбилей', 'День рождения', 'Корпоратив', 'Поминальный обед (ас)'];
 const GALLERY = [
   { k: 'g_facade', c: 'Ресторан «Тумар»', cls: 'w2 h2' },
@@ -1164,6 +1411,216 @@ function startVideo() {
     v.muted = true; const p = v.play(); p && p.catch(() => {});
   } catch (e) {}
 }
+
+/* ===== бронь столиков (чёрный блок) ===== */
+// Столики 1-го этажа. x,y — центр на плане (в %), k — форма: r круглый, s квадратный, l длинный; n — мест.
+const TABLES = [
+  { n: 1, x: 10, y: 19, k: 'r', s: 4 }, { n: 2, x: 25, y: 19, k: 'r', s: 4 }, { n: 3, x: 40, y: 19, k: 'r', s: 4 }, { n: 4, x: 55, y: 19, k: 'r', s: 4 }, { n: 5, x: 70, y: 19, k: 'r', s: 4 },
+  { n: 6, x: 10, y: 49, k: 's', s: 4 }, { n: 7, x: 25, y: 49, k: 's', s: 4 }, { n: 8, x: 40, y: 49, k: 's', s: 4 }, { n: 9, x: 55, y: 49, k: 's', s: 4 }, { n: 10, x: 70, y: 49, k: 's', s: 4 },
+  { n: 11, x: 12, y: 80, k: 'l', s: 6 }, { n: 12, x: 32, y: 80, k: 'l', s: 6 }, { n: 13, x: 52, y: 80, k: 'l', s: 6 }, { n: 14, x: 72, y: 80, k: 'l', s: 6 }
+];
+const OPEN_H = 9, LAST_H = 19, SLOT_MIN = 120;
+const SET_PRICE = [7000, 8500, 9500]; // пн–чт, пт, сб–вс — за персону
+const tb = { date: todayKZ(), time: null, guests: 2, table: null, busy: [], known: false, cache: {} };
+const toMin = t => { const [h, m] = String(t).split(':').map(Number); return h * 60 + m; };
+const nowMinKZ = () => { const d = new Date(Date.now() + 5 * 3600e3); return d.getUTCHours() * 60 + d.getUTCMinutes(); };
+
+function chairs(t) {
+  const out = [];
+  if (t.k === 'r') for (let i = 0; i < t.s; i++) { const a = (i / t.s) * 2 * Math.PI - Math.PI / 4; out.push([50 + 46 * Math.cos(a), 50 + 46 * Math.sin(a)]); }
+  else if (t.k === 's') out.push([50, 5], [95, 50], [50, 95], [5, 50]);
+  else { [25, 50, 75].forEach(x => { out.push([x, 6], [x, 94]); }); }
+  return out.map(([x, y]) => `<span class="ch" style="--cx:${x.toFixed(1)}%;--cy:${y.toFixed(1)}%"></span>`).join('');
+}
+function drawPlan() {
+  const fp = $('#fp');
+  $$('.tb', fp).forEach(e => e.remove());
+  fp.insertAdjacentHTML('beforeend', TABLES.map((t, i) => {
+    const w = t.k === 'l' ? 17 : 11, h = t.k === 'l' ? 16.6 : 16.6;
+    return `<button type="button" class="tb tb--${t.k}" data-t="${t.n}" style="--i:${i};--x:${t.x}%;--y:${t.y}%;--w:${w}%;--h:${h}%;--mx:${t.x}%;--my:${t.y}%;--mw:${(h * 1).toFixed(1)}%;--mh:${(w * 1).toFixed(1)}%">${chairs(t)}<span class="tb__top"><span><span class="tb__n">${t.n}</span><span class="tb__s">${t.s} ${plural(t.s, 'место', 'места', 'мест')}</span></span></span></button>`;
+  }).join(''));
+  paintPlan();
+}
+function tableBusy(n) {
+  if (!tb.time) return false;
+  const m = toMin(tb.time);
+  return tb.busy.some(b => +b.t === n && b.time && Math.abs(toMin(b.time) - m) < SLOT_MIN);
+}
+function paintPlan() {
+  $$('#fp .tb').forEach(el => {
+    const n = +el.dataset.t, t = TABLES.find(x => x.n === n), busy = tableBusy(n), small = t.s < tb.guests;
+    el.classList.toggle('busy', busy); el.classList.toggle('small', !busy && small); el.classList.toggle('sel', tb.table === n);
+    el.setAttribute('aria-pressed', tb.table === n);
+    el.setAttribute('aria-label', `Столик ${n}, ${t.s} мест${busy ? ', занят' : small ? ', мало мест' : ', свободен'}`);
+  });
+  const free = TABLES.filter(t => !tableBusy(t.n) && t.s >= tb.guests).length;
+  $('#fpSt').textContent = !tb.time ? 'Выберите время — покажем свободные столики'
+    : `Свободно ${free} из ${TABLES.length} на ${tb.time}` + (tb.known ? '' : ' · занятость уточнит администратор');
+  renderTSel();
+}
+function renderTDates() {
+  const h = [];
+  for (let i = 0; i < 14; i++) {
+    const d = addDays(todayKZ(), i), [y, m, dd] = d.split('-').map(Number), w = new Date(Date.UTC(y, m - 1, dd)).getUTCDay();
+    h.push(`<button type="button" class="dch" data-dt="${d}" aria-pressed="${d === tb.date}"><small>${i === 0 ? 'сегодня' : i === 1 ? 'завтра' : WD[w]}</small><b>${dd}</b><small>${MON[m - 1].slice(0, 3)}</small></button>`);
+  }
+  $('#tDates').innerHTML = h.join('');
+}
+function renderTTimes() {
+  const isToday = tb.date === todayKZ(), now = nowMinKZ(), h = [];
+  for (let H = OPEN_H; H <= LAST_H; H++) for (const M of [0, 30]) {
+    if (H === LAST_H && M) continue;
+    const t = `${String(H).padStart(2, '0')}:${M ? '30' : '00'}`, dis = isToday && toMin(t) < now + 30;
+    if (dis && tb.time === t) tb.time = null;
+    h.push(`<button type="button" class="tch" data-tm="${t}" aria-pressed="${tb.time === t}"${dis ? ' disabled' : ''}>${t}</button>`);
+  }
+  $('#tTimes').innerHTML = h.join('');
+}
+async function loadTables() {
+  const d = tb.date;
+  if (tb.cache[d]) { tb.busy = tb.cache[d]; tb.known = true; paintPlan(); return; }
+  tb.busy = []; tb.known = false; paintPlan();
+  if (!SB) return;
+  try {
+    const j = await sb('/tables?date=' + d);
+    if (j && Array.isArray(j.busy)) { tb.cache[d] = j.busy; if (tb.date === d) { tb.busy = j.busy; tb.known = true; } }
+  } catch (e) {}
+  if (tb.date === d) {
+    if (tb.table && tableBusy(tb.table)) { toast(`Столик ${tb.table} на это время уже занят`); tb.table = null; }
+    paintPlan();
+  }
+}
+function renderTSel() {
+  const box = $('#tSel'), t = TABLES.find(x => x.n === tb.table);
+  if (t && tb.time) {
+    box.classList.add('ok');
+    box.innerHTML = `<b>Столик №${t.n} · ${t.s} ${plural(t.s, 'место', 'места', 'мест')}</b><span>${dLong(tb.date)}, в ${tb.time} · гостей: ${tb.guests} · 1 этаж</span>`;
+  } else {
+    box.classList.remove('ok');
+    box.innerHTML = `<span>${!tb.time ? 'Выберите время, затем свободный столик на плане' : 'Нажмите на свободный столик на плане'}</span>`;
+  }
+  $('#tGo').disabled = !(t && tb.time);
+  $('#tGn').textContent = tb.guests > 6 ? 'Больше 6 гостей — сдвинем столы, напишите в пожелании' : '';
+}
+$('#tDates').addEventListener('click', e => { const b = e.target.closest('[data-dt]'); if (!b) return; tb.date = b.dataset.dt; tb.table = null; renderTDates(); renderTTimes(); loadTables(); });
+$('#tTimes').addEventListener('click', e => { const b = e.target.closest('[data-tm]'); if (!b || b.disabled) return; tb.time = b.dataset.tm; if (tb.table && tableBusy(tb.table)) tb.table = null; renderTTimes(); paintPlan(); });
+$$('[data-g]').forEach(b => b.addEventListener('click', () => { tb.guests = Math.max(1, Math.min(12, tb.guests + +b.dataset.g)); $('#tG').value = $('#tG').textContent = tb.guests; paintPlan(); }));
+$('#fp').addEventListener('click', e => {
+  const b = e.target.closest('.tb'); if (!b) return;
+  const n = +b.dataset.t, t = TABLES.find(x => x.n === n);
+  if (!tb.time) { toast('Сначала выберите время'); $('#tTimes').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  if (tableBusy(n)) { toast(`Столик ${n} на ${tb.time} уже занят — выберите другой`); return; }
+  if (t.s < tb.guests && !confirm(`За столиком ${n} — ${t.s} мест, а гостей ${tb.guests}. Всё равно выбрать?`)) return;
+  tb.table = n; paintPlan();
+  if (matchMedia('(max-width:960px)').matches) $('#tSum').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+['#tPh', '#hPh'].forEach(s => $(s).addEventListener('blur', e => { e.target.value = fmtPhone(e.target.value); }));
+(() => { const me = store.get('tumar:me') || {}; if (me.name) $('#tNm').value = $('#hNm').value = me.name; if (me.phone) $('#tPh').value = $('#hPh').value = me.phone; })();
+function okHTML(title, text, wa) {
+  return `<div class="rok"><svg class="ck" viewBox="0 0 84 84"><circle cx="42" cy="42" r="38"/><path d="M26 43l11 11 21-23"/></svg><h3>${esc(title)}</h3><p>${esc(text)}</p>
+    <a class="rghost" href="${wa}" target="_blank" rel="noopener"><svg style="width:18px;height:18px"><use href="#i-chat"/></svg>Написать администратору</a><button type="button" class="rghost" data-again>Новая бронь</button></div>`;
+}
+function checkPerson(nm, ph, err) {
+  const name = $(nm).value.trim(), phone = fmtPhone($(ph).value);
+  if (name.length < 2) { $(err).textContent = 'Укажите имя'; $(nm).focus(); return null; }
+  if (phone.replace(/\D/g, '').length < 11) { $(err).textContent = 'Проверьте номер телефона'; $(ph).focus(); return null; }
+  store.set('tumar:me', { name, phone });
+  return { name, phone };
+}
+$('#tForm').addEventListener('submit', async e => {
+  e.preventDefault(); $('#tErr').textContent = '';
+  const t = TABLES.find(x => x.n === tb.table); if (!t || !tb.time) return;
+  const p = checkPerson('#tNm', '#tPh', '#tErr'); if (!p) return;
+  const com = $('#tCm').value.trim();
+  const text = `Здравствуйте! Бронь столика с сайта «Тумар»: столик №${t.n} (1 этаж), ${dLong(tb.date)} в ${tb.time}, гостей: ${tb.guests}. Имя: ${p.name}, тел. ${p.phone}${com ? '. ' + com : ''}`;
+  const btn = $('#tGo'); btn.disabled = true;
+  try {
+    if (!SB) throw new Error('off');
+    const j = await sb('/booking', { kind: 'table', table: t.n, floor: 1, date: tb.date, time: tb.time, guests: tb.guests, type: `Столик №${t.n} · 1 этаж`, name: p.name, phone: p.phone, comment: com || null, website: $('#tWeb').value });
+    if (!j || j.ok === false) {
+      $('#tErr').textContent = (j && j.error) || 'Не получилось отправить';
+      if (j && j.taken) { delete tb.cache[tb.date]; tb.table = null; loadTables(); }
+      btn.disabled = false; return;
+    }
+    delete tb.cache[tb.date];
+    $('#tSum').innerHTML = okHTML(`Столик №${t.n} забронирован`, `${dLong(tb.date)}, в ${tb.time}. Заявка №${j.id || ''} у администратора — он перезвонит для подтверждения.`, waLink(text));
+  } catch (er) {
+    $('#tSum').innerHTML = okHTML('Почти готово', 'Отправьте бронь администратору в WhatsApp — он подтвердит.', waLink(text));
+    window.open(waLink(text), '_blank', 'noopener');
+  }
+});
+$('#tSum').addEventListener('click', e => { if (e.target.closest('[data-again]')) location.reload(); });
+
+/* ---- 2 этаж: банкетный зал ---- */
+const hl = { date: null, month: todayKZ().slice(0, 7) };
+const setIdx = d => { const [y, m, dd] = d.split('-').map(Number), w = new Date(Date.UTC(y, m - 1, dd)).getUTCDay(); return w === 5 ? 1 : (w === 6 || w === 0) ? 2 : 0; };
+function renderHall() {
+  const [y, m] = hl.month.split('-').map(Number), today = todayKZ();
+  $('#hTitle').textContent = new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('ru-RU', { month: 'long', year: 'numeric', timeZone: 'UTC' }).replace(/\s*г\.?$/, '');
+  const first = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7, days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  let h = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'].map(w => `<span class="w">${w}</span>`).join('') + '<span></span>'.repeat(first);
+  for (let d = 1; d <= days; d++) {
+    const ds = `${hl.month}-${String(d).padStart(2, '0')}`, past = ds < today, busy = bk.busy.has(ds);
+    h += `<button type="button" class="hd${busy ? ' busy' : ''}${ds === hl.date ? ' sel' : ''}" data-hd="${ds}"${past ? ' disabled' : ''} aria-label="${dLong(ds)}${busy ? ', занято' : ''}">${d}</button>`;
+  }
+  $('#hCal').innerHTML = h;
+  $('#hPrev').disabled = hl.month <= today.slice(0, 7);
+  calcHall();
+}
+function calcHall() {
+  const g = +$('#hG').value; $('#hGv').textContent = g;
+  $$('#hSets .set').forEach((s, i) => s.classList.toggle('on', !!hl.date && setIdx(hl.date) === i));
+  const tot = $('#hTot');
+  if (!hl.date) { $('#hTotL').textContent = 'Выберите дату — посчитаем сет'; tot.textContent = '—'; $('#hGo').disabled = true; return; }
+  const pr = SET_PRICE[setIdx(hl.date)];
+  $('#hTotL').textContent = `${dLong(hl.date)} · ${g} × ${money(pr)}`;
+  tot.textContent = money(g * pr); tot.classList.remove('bump'); void tot.offsetWidth; tot.classList.add('bump');
+  $('#hGo').disabled = false;
+}
+$('#hCal').addEventListener('click', e => {
+  const b = e.target.closest('[data-hd]'); if (!b || b.disabled) return;
+  if (bk.busy.has(b.dataset.hd)) { toast('В этот день зал уже занят — выберите другую дату'); return; }
+  hl.date = b.dataset.hd; renderHall();
+});
+$('#hPrev').addEventListener('click', () => { const [y, m] = hl.month.split('-').map(Number); hl.month = new Date(Date.UTC(y, m - 2, 1)).toISOString().slice(0, 7); renderHall(); });
+$('#hNext').addEventListener('click', () => { const [y, m] = hl.month.split('-').map(Number); hl.month = new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 7); renderHall(); });
+$('#hG').addEventListener('input', calcHall);
+$('#hTp').innerHTML = EVENTS.map(e => `<option>${esc(e)}</option>`).join('') + '<option>Другое</option>';
+$('#hForm').addEventListener('submit', async e => {
+  e.preventDefault(); $('#hErr').textContent = '';
+  if (!hl.date) return;
+  const p = checkPerson('#hNm', '#hPh', '#hErr'); if (!p) return;
+  const g = +$('#hG').value, pr = SET_PRICE[setIdx(hl.date)], type = $('#hTp').value, time = $('#hTm').value || '18:00';
+  const pre = `Банкетный сет (${['пн–чт', 'пятница', 'сб–вс'][setIdx(hl.date)]}): ${g} × ${money(pr)} = ${money(g * pr)}\n4 салата, 3 закуски, 2 горячих блюда, баурсаки и хлеб`;
+  const text = `Здравствуйте! Бронь банкетного зала (2 этаж) с сайта «Тумар»: ${dLong(hl.date)} в ${time}, ${type}, гостей: ${g}. Сет: ${money(pr)} на персону, итого ${money(g * pr)}. Имя: ${p.name}, тел. ${p.phone}`;
+  const btn = $('#hGo'); btn.disabled = true;
+  try {
+    if (!SB) throw new Error('off');
+    const j = await sb('/booking', { kind: 'banquet', floor: 2, date: hl.date, time, guests: g, type, name: p.name, phone: p.phone, comment: 'Банкетный зал, 2 этаж', preorder: pre, preorder_total: g * pr, website: $('#hWeb').value });
+    if (!j || j.ok === false) { $('#hErr').textContent = (j && j.error) || 'Не получилось отправить'; if (j && j.busy) { bk.busy.add(hl.date); hl.date = null; renderHall(); } btn.disabled = false; return; }
+    $('#hForm').closest('.rsum').innerHTML = okHTML('Заявка на зал отправлена', `${dLong(hl.date)}, ${g} гостей, сет ${money(g * pr)}. Заявка №${j.id || ''} — администратор перезвонит.`, waLink(text));
+  } catch (er) {
+    $('#hForm').closest('.rsum').innerHTML = okHTML('Почти готово', 'Отправьте заявку администратору в WhatsApp — он подтвердит дату.', waLink(text));
+    window.open(waLink(text), '_blank', 'noopener');
+  }
+});
+$('#rsv2').addEventListener('click', e => { if (e.target.closest('[data-again]')) location.reload(); });
+
+/* ---- переключатель этажей ---- */
+function setFloor(f) {
+  $$('[data-fl]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fl === f));
+  $('#rsv1').classList.toggle('on', f === '1'); $('#rsv2').classList.toggle('on', f === '2');
+  const b = $(`[data-fl="${f}"]`), pill = $('#flPill');
+  pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px';
+  if (f === '1') drawPlan(); else { renderHall(); fillImages($('#rsv2')); }
+}
+$$('[data-fl]').forEach(b => b.addEventListener('click', () => setFloor(b.dataset.fl)));
+addEventListener('resize', () => { const b = $('[data-fl][aria-pressed="true"]'); if (b) { $('#flPill').style.left = b.offsetLeft + 'px'; $('#flPill').style.width = b.offsetWidth + 'px'; } });
+$$('[data-open-hall]').forEach(b => b.addEventListener('click', () => { setFloor('2'); $('#tables').scrollIntoView({ behavior: 'smooth' }); }));
+renderCal = (orig => function () { orig(); if ($('#rsv2').classList.contains('on')) renderHall(); })(renderCal);
+renderTDates(); renderTTimes(); drawPlan(); loadTables();
+requestAnimationFrame(() => setFloor('1'));
+
 
 /* ===== появление при прокрутке ===== */
 if ('IntersectionObserver' in window) {

@@ -44,6 +44,9 @@ async function init(env) {
     env.DB.prepare('CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at TEXT NOT NULL)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS fails (ip TEXT, t INTEGER)')
   ]);
+  for (const col of ['table_no INTEGER', 'floor INTEGER']) {
+    try { await env.DB.prepare('ALTER TABLE bookings ADD COLUMN ' + col).run(); } catch (e) { /* колонка уже есть */ }
+  }
   ready = true;
 }
 async function secret(env) {
@@ -80,6 +83,14 @@ function normPhone(raw) {
   if (d.length === 10) d = '7' + d;
   if (d.length === 11 && d[0] === '8') d = '7' + d.slice(1);
   return '+' + d;
+}
+// столики 1-го этажа (кафе). Номера 1..TABLES. Бронь столика занимает его на SLOT минут.
+const TABLES = 14, SLOT = 120;
+const mins = t => { const [h, m] = String(t || '').split(':').map(Number); return h * 60 + m; };
+async function tableTaken(env, date, table, time, exceptId) {
+  const rs = await env.DB.prepare("SELECT id, event_time FROM bookings WHERE kind='table' AND status!='cancelled' AND event_date=? AND table_no=?").bind(date, table).all();
+  const t = mins(time);
+  return (rs.results || []).some(r => r.id !== exceptId && r.event_time && Math.abs(mins(r.event_time) - t) < SLOT);
 }
 // занят ли день: подтверждённый банкет или закрытая вручную дата
 async function isBusy(env, date) {
@@ -126,6 +137,13 @@ async function route(req, env, url, p) {
         UNION SELECT date AS d FROM blocked_dates WHERE date BETWEEN ?1 AND ?2) ORDER BY d`).bind(from, to).all();
     return J((rs.results || []).map(r => r.d));
   }
+  if (p === '/tables' && m === 'GET') {
+    const date = url.searchParams.get('date') || '';
+    if (!isDate(date)) return E('bad date');
+    const rs = await env.DB.prepare("SELECT table_no AS t, event_time AS time FROM bookings WHERE kind='table' AND status!='cancelled' AND event_date=? AND table_no IS NOT NULL ORDER BY event_time").bind(date).all();
+    const hall = await isBusy(env, date);
+    return J({ slot: SLOT, tables: TABLES, busy: rs.results || [], hall });
+  }
   if (p === '/settings' && m === 'GET') {
     const keys = (url.searchParams.get('keys') || KEYS.join(',')).split(',').filter(k => KEYS.includes(k));
     if (!keys.length) return J([]);
@@ -151,15 +169,22 @@ async function route(req, env, url, p) {
     if (!phone) return J({ ok: false, error: 'Проверьте номер телефона' });
     let total = q.preorder_total === null || q.preorder_total === undefined || q.preorder_total === '' ? null : Number(q.preorder_total);
     if (total !== null && (!Number.isInteger(total) || total < 0 || total > 100000000)) total = null;
-    if (await isBusy(env, date)) return J({ ok: false, busy: true, error: 'В этот день зал уже занят — выберите другую дату или позвоните администратору' });
+    let tableNo = null, floor = kind === 'table' ? 1 : (q.floor === 2 ? 2 : null);
+    if (kind === 'table' && q.table !== undefined && q.table !== null && q.table !== '') {
+      tableNo = Number(q.table);
+      if (!Number.isInteger(tableNo) || tableNo < 1 || tableNo > TABLES) return J({ ok: false, error: 'Выберите столик' });
+      if (!time) return J({ ok: false, error: 'Укажите время' });
+      if (await tableTaken(env, date, tableNo, time)) return J({ ok: false, taken: true, error: 'Этот столик на это время уже забронирован — выберите другой столик или время' });
+    }
+    if (kind === 'banquet' && await isBusy(env, date)) return J({ ok: false, busy: true, error: 'В этот день зал уже занят — выберите другую дату или позвоните администратору' });
     const since = new Date(Date.now() - 600000).toISOString();
     const same10 = await env.DB.prepare('SELECT COUNT(*) AS n FROM bookings WHERE phone=? AND created_at>?').bind(phone, since).first();
     if (same10 && same10.n >= 3) return J({ ok: false, error: 'Слишком много заявок подряд. Администратор уже получил ваши заявки.' });
     const all10 = await env.DB.prepare("SELECT COUNT(*) AS n FROM bookings WHERE source='site' AND created_at>?").bind(since).first();
     if (all10 && all10.n >= 60) return J({ ok: false, error: 'Сейчас много заявок. Напишите администратору в WhatsApp.' }, 429);
-    const r = await env.DB.prepare(`INSERT INTO bookings (created_at, kind, event_date, event_time, guests, event_type, name, phone, comment, preorder, preorder_total, source, status)
-      VALUES (?,?,?,?,?,?,?,?,?,?,?, 'site', 'new')`).bind(new Date().toISOString(), kind, date, time, guests, clip(q.type, 60) || null, name, phone,
-      clip(q.comment, 1000) || null, String(q.preorder || '').slice(0, 4000) || null, total).run();
+    const r = await env.DB.prepare(`INSERT INTO bookings (created_at, kind, event_date, event_time, guests, event_type, name, phone, comment, preorder, preorder_total, source, status, table_no, floor)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?, 'site', 'new', ?, ?)`).bind(new Date().toISOString(), kind, date, time, guests, clip(q.type, 60) || null, name, phone,
+      clip(q.comment, 1000) || null, String(q.preorder || '').slice(0, 4000) || null, total, tableNo, floor).run();
     return J({ ok: true, id: r.meta.last_row_id });
   }
 
@@ -184,9 +209,17 @@ async function route(req, env, url, p) {
     if (name.length < 2) return E('Укажите имя');
     const phone = normPhone(q.phone);
     if (!phone) return E('Проверьте номер телефона');
+    let tableNo = null;
+    if (kind === 'table' && q.table_no !== undefined && q.table_no !== null && q.table_no !== '') {
+      tableNo = Number(q.table_no);
+      if (!Number.isInteger(tableNo) || tableNo < 1 || tableNo > TABLES) return E('Номер столика от 1 до ' + TABLES);
+      if (!time) return E('Укажите время');
+      if (status !== 'cancelled' && await tableTaken(env, date, tableNo, time)) return E('Столик ' + tableNo + ' на это время уже занят');
+    }
+    const floor = kind === 'table' ? 1 : (q.floor === 2 ? 2 : null);
     const now = new Date().toISOString();
-    const r = await env.DB.prepare(`INSERT INTO bookings (created_at, kind, event_date, event_time, guests, event_type, name, phone, comment, source, status, updated_at)
-      VALUES (?,?,?,?,?,?,?,?,?, 'admin', ?, ?)`).bind(now, kind, date, time, guests, clip(q.event_type, 60) || null, name, phone, clip(q.comment, 1000) || null, status, now).run();
+    const r = await env.DB.prepare(`INSERT INTO bookings (created_at, kind, event_date, event_time, guests, event_type, name, phone, comment, source, status, updated_at, table_no, floor)
+      VALUES (?,?,?,?,?,?,?,?,?, 'admin', ?, ?, ?, ?)`).bind(now, kind, date, time, guests, clip(q.event_type, 60) || null, name, phone, clip(q.comment, 1000) || null, status, now, tableNo, floor).run();
     return J({ id: r.meta.last_row_id });
   }
   let mm = p.match(/^\/bookings\/(\d+)$/);
@@ -197,6 +230,15 @@ async function route(req, env, url, p) {
     const sets = [], args = [];
     if ('status' in q) { if (!STATUSES.includes(q.status)) return E('bad status'); sets.push('status=?'); args.push(q.status); }
     if ('admin_note' in q) { sets.push('admin_note=?'); args.push(clip(q.admin_note, 500) || null); }
+    if ('table_no' in q) {
+      const t = Number(q.table_no);
+      if (!Number.isInteger(t) || t < 1 || t > TABLES) return E('Номер столика от 1 до ' + TABLES);
+      const b = await env.DB.prepare('SELECT kind, event_date, event_time FROM bookings WHERE id=?').bind(id).first();
+      if (!b) return E('not found', 404);
+      if (b.kind !== 'table') return E('Пересадить можно только бронь столика');
+      if (b.event_time && await tableTaken(env, b.event_date, t, b.event_time, id)) return E('Столик ' + t + ' на это время уже занят');
+      sets.push('table_no=?'); args.push(t);
+    }
     if (!sets.length) return E('nothing to update');
     sets.push('updated_at=?'); args.push(new Date().toISOString());
     await env.DB.prepare(`UPDATE bookings SET ${sets.join(', ')} WHERE id=?`).bind(...args, id).run();
